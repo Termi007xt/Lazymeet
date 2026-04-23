@@ -1,0 +1,28 @@
+{
+  "name": "lazymeet",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local-first meeting intelligence tool for Google Meet",
+  "scripts": {
+    "dev:web": "pnpm --filter @lazymeet/web dev",
+    "dev:server": "pnpm --filter @lazymeet/server dev",
+    "dev:worker": "pnpm --filter @lazymeet/transcription-worker dev",
+    "dev:extension": "pnpm --filter @lazymeet/extension dev",
+    "dev:all": "concurrently -n web,server,worker -c cyan,green,yellow \"pnpm dev:web\" \"pnpm dev:server\" \"pnpm dev:worker\"",
+    "build": "pnpm -r build",
+    "build:web": "pnpm --filter @lazymeet/web build",
+    "build:server": "pnpm --filter @lazymeet/server build",
+    "build:extension": "pnpm --filter @lazymeet/extension build",
+    "lint": "pnpm -r lint",
+    "typecheck": "pnpm -r typecheck",
+    "clean": "pnpm -r clean"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.8.3"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  }
+}

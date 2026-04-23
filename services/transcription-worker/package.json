@@ -1,0 +1,13 @@
+{
+  "name": "@lazymeet/transcription-worker",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "setup": "python -m venv .venv && .venv\\Scripts\\pip install -r requirements.txt",
+    "dev": "python -m uvicorn app.main:app --host 0.0.0.0 --port 8321 --reload",
+    "start": "python -m uvicorn app.main:app --host 0.0.0.0 --port 8321",
+    "typecheck": "echo \"Python worker - no TS typecheck\"",
+    "lint": "echo \"Python worker - no TS lint\"",
+    "clean": "echo \"clean\""
+  }
+}

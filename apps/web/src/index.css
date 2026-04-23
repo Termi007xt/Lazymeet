@@ -1,0 +1,167 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-primary-50: #e8f0fe;
+  --color-primary-100: #d2e3fc;
+  --color-primary-200: #aecbfa;
+  --color-primary-300: #8ab4f8;
+  --color-primary-400: #669df6;
+  --color-primary-500: #4285f4; /* Google Blue */
+  --color-primary-600: #1a73e8;
+  --color-primary-700: #1967d2;
+  --color-primary-800: #185abc;
+  --color-primary-900: #174ea6;
+
+  --color-accent-400: #ea4335; /* Google Red */
+  --color-accent-500: #fbbc05; /* Google Yellow */
+  --color-accent-600: #34a853; /* Google Green */
+
+  --color-surface-50: #ffffff;
+  --color-surface-100: #f8f9fa; /* Light Gray */
+  --color-surface-200: #f1f3f4;
+  --color-surface-300: #e8eaed;
+  --color-surface-700: #5f6368;
+  --color-surface-800: #3c4043;
+  --color-surface-900: #202124;
+  --color-surface-950: #171717;
+
+  --color-success: #34a853;
+  --color-warning: #fbbc05;
+  --color-danger: #ea4335;
+  --color-info: #4285f4;
+
+  --font-sans: "Outfit", "Product Sans", "Roboto", system-ui, sans-serif;
+}
+
+/* Base styles */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-surface-50);
+  color: var(--color-surface-900);
+  min-height: 100vh;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--color-surface-50); }
+::-webkit-scrollbar-thumb { background: var(--color-surface-300); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-surface-700); }
+
+/* Glass card -> Clean modern card for light theme */
+.glass-card {
+  background: var(--color-surface-50);
+  border: 1px solid var(--color-surface-300);
+  border-radius: 20px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.glass-card:hover {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+.glass-card-sm {
+  background: var(--color-surface-100);
+  border: 1px solid var(--color-surface-200);
+  border-radius: 16px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Gradient text - Modified for light luxury */
+.gradient-text {
+  background: linear-gradient(135deg, var(--color-primary-600), var(--color-primary-900));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 700;
+}
+
+/* Gradient bg -> Clean primary button bg */
+.gradient-bg {
+  background: var(--color-primary-500);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.gradient-bg:hover {
+  background: var(--color-primary-600);
+  box-shadow: 0 4px 12px rgba(66, 133, 244, 0.3);
+  transform: translateY(-1px);
+}
+
+.gradient-bg:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 6px rgba(66, 133, 244, 0.2);
+}
+
+/* Status badges */
+.status-recording { color: var(--color-danger); background: rgba(234, 67, 53, 0.1); border: 1px solid rgba(234, 67, 53, 0.2); }
+.status-processing { color: var(--color-warning); background: rgba(251, 188, 5, 0.1); border: 1px solid rgba(251, 188, 5, 0.2); }
+.status-completed { color: var(--color-success); background: rgba(52, 168, 83, 0.1); border: 1px solid rgba(52, 168, 83, 0.2); }
+.status-failed { color: var(--color-danger); background: rgba(234, 67, 53, 0.1); border: 1px solid rgba(234, 67, 53, 0.2); }
+.status-uploaded { color: var(--color-info); background: rgba(66, 133, 244, 0.1); border: 1px solid rgba(66, 133, 244, 0.2); }
+.status-idle { color: var(--color-surface-700); background: var(--color-surface-200); border: 1px solid var(--color-surface-300); }
+
+/* Pulse animation for recording */
+@keyframes pulse-record {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.05); }
+}
+.animate-pulse-record {
+  animation: pulse-record 1.5s ease-in-out infinite;
+}
+
+/* Fade in */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in {
+  animation: fade-in 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Slide up */
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-slide-up {
+  animation: slide-up 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Glow ring */
+.glow-ring {
+  background: var(--color-primary-50);
+  box-shadow: inset 0 0 0 1px var(--color-primary-200);
+}
+
+/* Hover lift */
+.hover-lift {
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.hover-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.1), 0 4px 8px -4px rgba(0, 0, 0, 0.05);
+}
+
+/* Speaker colors */
+.speaker-1 { --speaker-color: #4285f4; }
+.speaker-2 { --speaker-color: #34a853; }
+.speaker-3 { --speaker-color: #fbbc05; }
+.speaker-4 { --speaker-color: #ea4335; }
+.speaker-5 { --speaker-color: #9333ea; }
+.speaker-6 { --speaker-color: #ec4899; }
+.speaker-7 { --speaker-color: #06b6d4; }
+.speaker-8 { --speaker-color: #84cc16; }
+
+/* Nice button reset & fluid interactions */
+button {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+button:active {
+  transform: scale(0.97);
+}

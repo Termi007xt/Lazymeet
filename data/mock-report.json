@@ -1,0 +1,376 @@
+{
+  "meeting": {
+    "title": "Sprint Planning - Q2 Backend Services",
+    "platform": "google-meet",
+    "startTime": "2026-04-19T10:00:00Z",
+    "endTime": "2026-04-19T10:47:00Z",
+    "durationMinutes": 47
+  },
+  "summary": [
+    "Team discussed progress on the authentication microservice migration and identified key blockers around session management.",
+    "Database schema changes for the new user profile system were approved with minor modifications.",
+    "API versioning strategy was finalized: the team will adopt URL-based versioning starting with v2.",
+    "Performance testing results showed a 40% improvement in response times after the caching layer was implemented.",
+    "Next sprint will focus on completing the payment gateway integration and resolving the remaining CI/CD pipeline issues."
+  ],
+  "minutesOfMeeting": [
+    "[Speaker 1] Opened the meeting and reviewed the sprint backlog status.",
+    "[Speaker 2] Presented the auth microservice migration progress: 70% complete, user session handling is the remaining work.",
+    "[Speaker 1] Raised concern about backward compatibility with existing OAuth tokens.",
+    "[Speaker 3] Shared database schema proposal for user profiles with three new tables.",
+    "[Speaker 2] Suggested adding an index on the email field for faster lookups.",
+    "[Speaker 3] Agreed and will update the migration script.",
+    "[Speaker 1] Reviewed API versioning options: URL-based vs header-based.",
+    "[Speaker 2] Recommended URL-based for simplicity and client compatibility.",
+    "[Speaker 1] Decision: adopt URL-based versioning.",
+    "[Speaker 4] Presented performance testing results: 40% improvement after Redis cache implementation.",
+    "[Speaker 4] Noted that cache invalidation still needs work for real-time data.",
+    "[Speaker 1] Assigned cache invalidation fix to Speaker 4 for next sprint.",
+    "[Speaker 3] Raised blocker: staging environment is down, blocking integration testing.",
+    "[Speaker 1] Will escalate staging environment issue to DevOps team.",
+    "[Speaker 2] Asked about timeline for payment gateway integration.",
+    "[Speaker 1] Target is end of next sprint, pending Stripe API key provisioning."
+  ],
+  "participants": [
+    {
+      "label": "Speaker 1",
+      "displayName": null,
+      "talkTimeSeconds": 842.5,
+      "turnCount": 28
+    },
+    {
+      "label": "Speaker 2",
+      "displayName": null,
+      "talkTimeSeconds": 623.3,
+      "turnCount": 22
+    },
+    {
+      "label": "Speaker 3",
+      "displayName": null,
+      "talkTimeSeconds": 478.8,
+      "turnCount": 16
+    },
+    {
+      "label": "Speaker 4",
+      "displayName": null,
+      "talkTimeSeconds": 275.4,
+      "turnCount": 9
+    }
+  ],
+  "decisions": [
+    {
+      "text": "Adopt URL-based API versioning starting with v2 prefix",
+      "owner": "Speaker 1",
+      "sourceSpeaker": "Speaker 1",
+      "timestamp": "1245.30"
+    },
+    {
+      "text": "Add database index on email field in user profiles table",
+      "owner": "Speaker 3",
+      "sourceSpeaker": "Speaker 2",
+      "timestamp": "845.20"
+    },
+    {
+      "text": "Use Redis for caching with 15-minute TTL for non-critical endpoints",
+      "owner": "Speaker 4",
+      "sourceSpeaker": "Speaker 4",
+      "timestamp": "1520.10"
+    }
+  ],
+  "actionItems": [
+    {
+      "task": "Complete session management module for auth microservice",
+      "owner": "Speaker 2",
+      "dueDate": "2026-04-25",
+      "status": "in-progress",
+      "priority": "high",
+      "sourceSpeaker": "Speaker 2",
+      "sourceTimestamp": "320.50"
+    },
+    {
+      "task": "Update database migration script with email index",
+      "owner": "Speaker 3",
+      "dueDate": "2026-04-21",
+      "status": "todo",
+      "priority": "medium",
+      "sourceSpeaker": "Speaker 3",
+      "sourceTimestamp": "890.30"
+    },
+    {
+      "task": "Fix cache invalidation for real-time data endpoints",
+      "owner": "Speaker 4",
+      "dueDate": "",
+      "status": "todo",
+      "priority": "high",
+      "sourceSpeaker": "Speaker 1",
+      "sourceTimestamp": "1650.40"
+    },
+    {
+      "task": "Escalate staging environment issue to DevOps",
+      "owner": "Speaker 1",
+      "dueDate": "2026-04-20",
+      "status": "todo",
+      "priority": "critical",
+      "sourceSpeaker": "Speaker 1",
+      "sourceTimestamp": "1820.15"
+    },
+    {
+      "task": "Provision Stripe API keys for payment gateway integration",
+      "owner": "Unclear",
+      "dueDate": "",
+      "status": "todo",
+      "priority": "medium",
+      "sourceSpeaker": "Speaker 1",
+      "sourceTimestamp": "2100.00"
+    },
+    {
+      "task": "Write integration tests for new authentication flow",
+      "owner": "Speaker 2",
+      "dueDate": "2026-04-28",
+      "status": "todo",
+      "priority": "medium",
+      "sourceSpeaker": "Speaker 2",
+      "sourceTimestamp": "480.20"
+    }
+  ],
+  "blockers": [
+    {
+      "problem": "Staging environment is down, blocking integration testing",
+      "owner": "Speaker 3",
+      "impact": "Cannot validate database migrations or API changes in staging",
+      "nextStep": "Speaker 1 to escalate to DevOps team"
+    },
+    {
+      "problem": "Stripe API keys not yet provisioned for sandbox environment",
+      "owner": "Unclear",
+      "impact": "Payment gateway integration cannot begin testing",
+      "nextStep": "Follow up with finance team for API key access"
+    }
+  ],
+  "solutions": [
+    {
+      "proposal": "Use URL-based versioning (/api/v2/) instead of header-based to simplify client integration",
+      "proposedBy": "Speaker 2",
+      "status": "accepted"
+    },
+    {
+      "proposal": "Implement Redis cache with configurable TTL per endpoint category",
+      "proposedBy": "Speaker 4",
+      "status": "accepted"
+    },
+    {
+      "proposal": "Use feature flags to gradually roll out the new auth flow to 10% of users first",
+      "proposedBy": "Speaker 2",
+      "status": "open"
+    }
+  ],
+  "workStatus": {
+    "completed": [
+      "Redis caching layer implementation for read-heavy endpoints",
+      "Database schema design for user profile system",
+      "API documentation update for v1 endpoints"
+    ],
+    "inProgress": [
+      "Auth microservice migration (70% complete)",
+      "Session management module development",
+      "Performance testing and optimization"
+    ],
+    "pending": [
+      "Payment gateway integration with Stripe",
+      "CI/CD pipeline fixes for staging deployment",
+      "Cache invalidation strategy for real-time data",
+      "Integration tests for new authentication flow"
+    ]
+  },
+  "openQuestions": [
+    "What is the backward compatibility plan for existing OAuth tokens during migration?",
+    "Should we support both v1 and v2 APIs simultaneously, and for how long?",
+    "Who will own the Stripe integration once payment team onboards?",
+    "Do we need to update the rate limiting configuration for v2 endpoints?"
+  ],
+  "transcript": [
+    {
+      "speaker": "Speaker 1",
+      "speakerId": "SPEAKER_00",
+      "start": 0.0,
+      "end": 8.5,
+      "text": "Good morning everyone. Let's start with a quick review of where we are on the sprint backlog."
+    },
+    {
+      "speaker": "Speaker 2",
+      "speakerId": "SPEAKER_01",
+      "start": 9.2,
+      "end": 22.8,
+      "text": "Sure. So the auth microservice migration is about 70% complete now. The main piece left is the session management module. I've been working on it this week."
+    },
+    {
+      "speaker": "Speaker 1",
+      "speakerId": "SPEAKER_00",
+      "start": 23.5,
+      "end": 35.0,
+      "text": "Good progress. One concern I have is backward compatibility with existing OAuth tokens. When we switch over, we need to make sure current sessions don't break."
+    },
+    {
+      "speaker": "Speaker 2",
+      "speakerId": "SPEAKER_01",
+      "start": 35.8,
+      "end": 48.2,
+      "text": "Yeah, I have a plan for that. We'll maintain a dual-token validation path during the transition period. Old tokens will still work for 30 days after migration."
+    },
+    {
+      "speaker": "Speaker 1",
+      "speakerId": "SPEAKER_00",
+      "start": 49.0,
+      "end": 55.5,
+      "text": "That sounds reasonable. Let's make sure we document that timeline clearly."
+    },
+    {
+      "speaker": "Speaker 3",
+      "speakerId": "SPEAKER_02",
+      "start": 56.8,
+      "end": 75.3,
+      "text": "On the database side, I've finalized the schema proposal for the new user profiles. We'll need three new tables: user_profiles, user_preferences, and user_activity_log. I can share the migration script after this meeting."
+    },
+    {
+      "speaker": "Speaker 2",
+      "speakerId": "SPEAKER_01",
+      "start": 76.0,
+      "end": 88.5,
+      "text": "One suggestion on the schema. We should add an index on the email field in user_profiles. We'll be doing a lot of lookups by email in the auth flow."
+    },
+    {
+      "speaker": "Speaker 3",
+      "speakerId": "SPEAKER_02",
+      "start": 89.2,
+      "end": 95.8,
+      "text": "Good call. I'll update the migration script to include that index. Should be straightforward."
+    },
+    {
+      "speaker": "Speaker 1",
+      "speakerId": "SPEAKER_00",
+      "start": 96.5,
+      "end": 118.0,
+      "text": "Now let's discuss API versioning. We've been going back and forth on this. I see two main options: URL-based versioning like /api/v2, or header-based versioning using Accept headers. What does everyone think?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "speakerId": "SPEAKER_01",
+      "start": 118.8,
+      "end": 135.2,
+      "text": "I strongly recommend URL-based. It's simpler for clients, easier to debug, and more cache-friendly. Header-based versioning can be confusing and harder to test with tools like curl."
+    },
+    {
+      "speaker": "Speaker 1",
+      "speakerId": "SPEAKER_00",
+      "start": 136.0,
+      "end": 142.5,
+      "text": "Agreed. Let's go with URL-based versioning. We'll start with v2 for the new endpoints. Decision made."
+    },
+    {
+      "speaker": "Speaker 4",
+      "speakerId": "SPEAKER_03",
+      "start": 143.5,
+      "end": 165.0,
+      "text": "Quick update on performance. I finished the caching layer implementation using Redis. Our benchmarks show a 40% improvement in response times for the read-heavy endpoints. The p99 latency dropped from 450ms to about 270ms."
+    },
+    {
+      "speaker": "Speaker 1",
+      "speakerId": "SPEAKER_00",
+      "start": 165.8,
+      "end": 172.3,
+      "text": "That's excellent. Any concerns with the caching approach?"
+    },
+    {
+      "speaker": "Speaker 4",
+      "speakerId": "SPEAKER_03",
+      "start": 173.0,
+      "end": 188.5,
+      "text": "The main issue is cache invalidation for real-time data. We're currently using a 15-minute TTL, which works for most endpoints but isn't ideal for the live dashboard data. I need to work on a smarter invalidation strategy."
+    },
+    {
+      "speaker": "Speaker 1",
+      "speakerId": "SPEAKER_00",
+      "start": 189.2,
+      "end": 198.0,
+      "text": "Let's put that as a high priority action item for next sprint. Speaker 4, can you own that?"
+    },
+    {
+      "speaker": "Speaker 4",
+      "speakerId": "SPEAKER_03",
+      "start": 198.5,
+      "end": 202.0,
+      "text": "Yes, I'll take it on."
+    },
+    {
+      "speaker": "Speaker 3",
+      "speakerId": "SPEAKER_02",
+      "start": 203.0,
+      "end": 215.5,
+      "text": "I want to raise a blocker. The staging environment has been down since yesterday. I can't run any integration tests for the database migrations. This is blocking my work."
+    },
+    {
+      "speaker": "Speaker 1",
+      "speakerId": "SPEAKER_00",
+      "start": 216.2,
+      "end": 225.0,
+      "text": "That's critical. I'll escalate this to the DevOps team right after this meeting. We need staging back up today."
+    },
+    {
+      "speaker": "Speaker 2",
+      "speakerId": "SPEAKER_01",
+      "start": 226.0,
+      "end": 238.5,
+      "text": "On a related note, what's the timeline looking like for the payment gateway integration? We were planning to start that this sprint but I haven't seen the Stripe API keys yet."
+    },
+    {
+      "speaker": "Speaker 1",
+      "speakerId": "SPEAKER_00",
+      "start": 239.2,
+      "end": 252.0,
+      "text": "The target is end of next sprint for the payment gateway. But we're blocked on the Stripe API key provisioning. I'll follow up with the finance team on that as well. If we can't get it this week, we may need to push it."
+    },
+    {
+      "speaker": "Speaker 2",
+      "speakerId": "SPEAKER_01",
+      "start": 253.0,
+      "end": 268.0,
+      "text": "One more thing. I think we should consider using feature flags for the auth migration rollout. We could start with 10% of users and gradually increase. That way if something breaks, the blast radius is limited."
+    },
+    {
+      "speaker": "Speaker 1",
+      "speakerId": "SPEAKER_00",
+      "start": 268.8,
+      "end": 278.5,
+      "text": "That's a smart approach. Let's discuss the feature flag implementation details in a separate technical deep-dive session. Any other items before we wrap up?"
+    },
+    {
+      "speaker": "Speaker 3",
+      "speakerId": "SPEAKER_02",
+      "start": 279.5,
+      "end": 288.0,
+      "text": "Just a quick question: do we need to update the rate limiting configuration when we launch v2 endpoints? The current limits might not be appropriate."
+    },
+    {
+      "speaker": "Speaker 1",
+      "speakerId": "SPEAKER_00",
+      "start": 288.5,
+      "end": 298.0,
+      "text": "Good point. Let's add that to the open questions and review it during the v2 API planning session. Alright, let's wrap up. Thanks everyone for a productive meeting."
+    }
+  ],
+  "metrics": {
+    "totalSpeakers": 4,
+    "totalTurns": 24,
+    "avgTurnLengthSec": 9.25,
+    "dominantSpeakerPct": 37.96,
+    "decisionCount": 3,
+    "actionItemCount": 6,
+    "blockerCount": 2,
+    "openQuestionCount": 4,
+    "completedCount": 3,
+    "inProgressCount": 3,
+    "pendingCount": 4,
+    "ownerlessActionItemCount": 1
+  },
+  "warnings": []
+}

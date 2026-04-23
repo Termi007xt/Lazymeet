@@ -1,0 +1,173 @@
+import type { MeetingReport } from '@lazymeet/types';
+
+/**
+ * Generate a plain-text meeting report
+ */
+export function generateTxt(report: MeetingReport): string {
+  const lines: string[] = [];
+  const hr = '='.repeat(60);
+  const subhr = '-'.repeat(40);
+
+  lines.push(hr);
+  lines.push(`  ${report.meeting.title}`);
+  lines.push(hr);
+  lines.push('');
+
+  // Meeting Info
+  lines.push('MEETING INFO');
+  lines.push(subhr);
+  lines.push(`Platform:  ${report.meeting.platform}`);
+  lines.push(`Start:     ${report.meeting.startTime}`);
+  lines.push(`End:       ${report.meeting.endTime}`);
+  lines.push(`Duration:  ${report.meeting.durationMinutes} minutes`);
+  lines.push(`Speakers:  ${report.metrics.totalSpeakers}`);
+  lines.push('');
+
+  // Summary
+  if (report.summary.length > 0) {
+    lines.push('SUMMARY');
+    lines.push(subhr);
+    report.summary.forEach((s) => lines.push(`  - ${s}`));
+    lines.push('');
+  }
+
+  // Minutes of Meeting
+  if (report.minutesOfMeeting.length > 0) {
+    lines.push('MINUTES OF MEETING');
+    lines.push(subhr);
+    report.minutesOfMeeting.forEach((m, i) => lines.push(`  ${i + 1}. ${m}`));
+    lines.push('');
+  }
+
+  // Decisions
+  if (report.decisions.length > 0) {
+    lines.push('DECISIONS');
+    lines.push(subhr);
+    report.decisions.forEach((d) => {
+      lines.push(`  - ${d.text}`);
+      lines.push(`    Owner: ${d.owner} | Speaker: ${d.sourceSpeaker}`);
+    });
+    lines.push('');
+  }
+
+  // Action Items
+  if (report.actionItems.length > 0) {
+    lines.push('ACTION ITEMS');
+    lines.push(subhr);
+    report.actionItems.forEach((a) => {
+      lines.push(`  [${a.status.toUpperCase()}] ${a.task}`);
+      lines.push(
+        `    Owner: ${a.owner} | Priority: ${a.priority} | Due: ${a.dueDate || 'N/A'}`
+      );
+    });
+    lines.push('');
+  }
+
+  // Blockers
+  if (report.blockers.length > 0) {
+    lines.push('BLOCKERS');
+    lines.push(subhr);
+    report.blockers.forEach((b) => {
+      lines.push(`  - ${b.problem}`);
+      lines.push(`    Owner: ${b.owner} | Impact: ${b.impact}`);
+      lines.push(`    Next Step: ${b.nextStep}`);
+    });
+    lines.push('');
+  }
+
+  // Solutions
+  if (report.solutions.length > 0) {
+    lines.push('PROPOSED SOLUTIONS');
+    lines.push(subhr);
+    report.solutions.forEach((s) => {
+      lines.push(`  - ${s.proposal}`);
+      lines.push(`    Proposed By: ${s.proposedBy} | Status: ${s.status}`);
+    });
+    lines.push('');
+  }
+
+  // Work Status
+  lines.push('WORK STATUS');
+  lines.push(subhr);
+  if (report.workStatus.completed.length > 0) {
+    lines.push('  Completed:');
+    report.workStatus.completed.forEach((w) => lines.push(`    - ${w}`));
+  }
+  if (report.workStatus.inProgress.length > 0) {
+    lines.push('  In Progress:');
+    report.workStatus.inProgress.forEach((w) => lines.push(`    - ${w}`));
+  }
+  if (report.workStatus.pending.length > 0) {
+    lines.push('  Pending:');
+    report.workStatus.pending.forEach((w) => lines.push(`    - ${w}`));
+  }
+  lines.push('');
+
+  // Open Questions
+  if (report.openQuestions.length > 0) {
+    lines.push('OPEN QUESTIONS');
+    lines.push(subhr);
+    report.openQuestions.forEach((q) => lines.push(`  ? ${q}`));
+    lines.push('');
+  }
+
+  // Metrics
+  lines.push('METRICS');
+  lines.push(subhr);
+  lines.push(`  Total Speakers:        ${report.metrics.totalSpeakers}`);
+  lines.push(`  Total Turns:           ${report.metrics.totalTurns}`);
+  lines.push(`  Avg Turn Length:       ${report.metrics.avgTurnLengthSec}s`);
+  lines.push(`  Dominant Speaker:      ${report.metrics.dominantSpeakerPct}%`);
+  lines.push(`  Decisions:             ${report.metrics.decisionCount}`);
+  lines.push(`  Action Items:          ${report.metrics.actionItemCount}`);
+  lines.push(`  Blockers:              ${report.metrics.blockerCount}`);
+  lines.push(`  Open Questions:        ${report.metrics.openQuestionCount}`);
+  lines.push(`  Completed:             ${report.metrics.completedCount}`);
+  lines.push(`  In Progress:           ${report.metrics.inProgressCount}`);
+  lines.push(`  Pending:               ${report.metrics.pendingCount}`);
+  lines.push(`  Ownerless Items:       ${report.metrics.ownerlessActionItemCount}`);
+  lines.push('');
+
+  // Participants
+  if (report.participants.length > 0) {
+    lines.push('PARTICIPANTS');
+    lines.push(subhr);
+    report.participants.forEach((p) => {
+      lines.push(
+        `  ${p.label}: ${p.talkTimeSeconds}s talk time, ${p.turnCount} turns`
+      );
+    });
+    lines.push('');
+  }
+
+  // Transcript
+  if (report.transcript.length > 0) {
+    lines.push('TRANSCRIPT');
+    lines.push(subhr);
+    report.transcript.forEach((t) => {
+      const time = formatTime(t.start);
+      lines.push(`  [${time}] ${t.speaker}: ${t.text}`);
+    });
+    lines.push('');
+  }
+
+  // Warnings
+  if (report.warnings.length > 0) {
+    lines.push('WARNINGS');
+    lines.push(subhr);
+    report.warnings.forEach((w) => lines.push(`  ! ${w}`));
+    lines.push('');
+  }
+
+  lines.push(hr);
+  lines.push(`  Generated by Lazymeet | ${new Date().toISOString()}`);
+  lines.push(hr);
+
+  return lines.join('\n');
+}
+
+function formatTime(seconds: number): string {
+  const m = Math.floor(seconds / 60);
+  const s = Math.floor(seconds % 60);
+  return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+}
